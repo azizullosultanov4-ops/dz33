@@ -1,7 +1,12 @@
 from django.urls import path
-from .views import RegisterView, MeView
+from .views import (
+    PostListCreateView,
+    PostDetailView,
+    PostPublishView
+)
 
 urlpatterns = [
-    path('register/', RegisterView.as_view(), name = "register"),
-    path('me/', MeView.as_view(), name = "me"),
+    path("", PostListCreateView.as_view(), name="post-list"),
+    path("<int:pk>/", PostDetailView.as_view(), name="post-detail"),
+    path("<int:pk>/publish/", PostPublishView.as_view(), name="post-publish"),
 ]

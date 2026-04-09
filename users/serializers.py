@@ -1,22 +1,10 @@
 from rest_framework import serializers
-from django.contrib.auth import get_user_model
+from .models import Post
 
-User = get_user_model()
-
-class RegisterSerializer(serializers.ModelSerializer):
-    password = serializers.CharField(write_only=True, min_length=8)
+class PostSerializer(serializers.ModelSerializer):
+    author = serializers.ReadOnlyField(source='author.username')
 
     class Meta:
-        model = User
-        fields = ["email", "first_name", "last_name", "password"]
-
-    def create(self, validated_data):
-        return User.objects.create_user(**validated_data)
-    
-class UserSerializer(serializers.ModelSerializer):
-    full_name = serializers.ReadOnlyField()
-
-    class Meta:
-        model = User
-        fields = ["id", "email", "full_name", "created_at", "phone"]
-        read_only_field = ["id", "created_at"]
+        model = Post
+        fields = ['id', 'title', 'text', 'author', 'is_published', 'created_at']
+        read_only_fields = ['is_published', 'author'] 
